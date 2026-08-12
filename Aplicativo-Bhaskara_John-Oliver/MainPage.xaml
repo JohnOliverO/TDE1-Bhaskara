@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aplicativo_Bhaskara_John_Oliver.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="25">
+            <Label Text="Calculadora de Bhaskara" FontSize="Large"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
+                <Label Text="A (coeficiente quadrático):" FontSize="Medium"/>
+                <Entry x:Name="txA" Keyboard="Numeric" HorizontalOptions="Start"
+                MaxLength="10" WidthRequest="100" Placeholder="1"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
+                <Label Text="B (coeficiente linear):" FontSize="Medium"/>
+                <Entry x:Name="txB" Keyboard="Numeric" HorizontalOptions="Start"
+                MaxLength="10" WidthRequest="100" Placeholder="2"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
+                <Label Text="C (constante):" FontSize="Medium"/>
+                <Entry x:Name="txC" Keyboard="Numeric" HorizontalOptions="Start"
+                MaxLength="10" WidthRequest="100" Placeholder="2"/>
+            </HorizontalStackLayout>
+
+            <Button
+            x:Name="btCalcular"
+            Text="Calcular Raízes"
+            Clicked="btCalcular_Clicked"
+            HorizontalOptions="Fill" />
+
+            <HorizontalStackLayout x:Name="Resposta">
+                
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
