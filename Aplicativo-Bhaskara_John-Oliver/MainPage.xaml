@@ -29,7 +29,7 @@
             Clicked="btCalcular_Clicked"
             HorizontalOptions="Fill" />
 
-            <HorizontalStackLayout x:Name="Resposta">
+            <HorizontalStackLayout x:Name="Resposta" Spacing="10" HorizontalOptions="Center">
                 
             </HorizontalStackLayout>
         </VerticalStackLayout>
