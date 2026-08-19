@@ -6,7 +6,9 @@
     <ScrollView>
         <VerticalStackLayout Padding="10" Spacing="25">
             <Label Text="Calculadora de Bhaskara" FontSize="Large"/>
-
+            
+            <Image Source="bhaskaraf.png" HorizontalOptions="Center"/>
+            
             <HorizontalStackLayout Spacing="10" HorizontalOptions="Fill">
                 <Label Text="A (coeficiente quadrático):" FontSize="Medium"/>
                 <Entry x:Name="txA" Keyboard="Numeric" HorizontalOptions="Start"

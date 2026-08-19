@@ -17,7 +17,7 @@ namespace Aplicativo_Bhaskara_John_Oliver
             double dB = Convert.ToSingle(txB.Text);
             double dC = Convert.ToSingle(txC.Text);
 
-            double dDelta = Math.Pow(dB,2)-(4*dA*dC);
+            double dDelta = Math.Pow(dB,2.0)-(4.0*dA*dC);
 
             if(dDelta == 0)
             {
@@ -27,7 +27,7 @@ namespace Aplicativo_Bhaskara_John_Oliver
 
                 Resposta.Add(Resp);
 
-                int iRaiz = Convert.ToInt32(-dB / (2 * dA));
+                double iRaiz = Convert.ToInt32(-dB / (2 * dA));
 
                 Resp = new Label { Text = $"Raiz Dupla: {iRaiz}", FontSize = (double)App.Current.Resources["LargeSize"] };
 
@@ -36,22 +36,20 @@ namespace Aplicativo_Bhaskara_John_Oliver
             else if (dDelta > 0)
             {
                 Resposta.Children.Clear();
+                var container = new VerticalStackLayout { Padding = new Thickness(2), Spacing = 10 };
 
-                var Resp = new Label { Text = $"∆: {dDelta}", FontSize = (double)App.Current.Resources["LargeSize"] };
+                var header = new Label { Text = $"∆: {dDelta}", FontSize = (double)App.Current.Resources["LargeSize"] };
+                container.Add(header);
 
-                Resposta.Add(Resp);
+                double iRaiz1 = Convert.ToInt32((-dB + Math.Sqrt(dDelta)) / (2.0 * dA));
+                var rRaiz1 = new Label { Text = $"Raiz 1: {iRaiz1}", FontSize = (double)App.Current.Resources["LargeSize"] };
+                container.Add(rRaiz1);
 
-                int iRaiz1 = Convert.ToInt32((-dB + Math.Sqrt(dDelta)) / (2 * dA));
+                double iRaiz2 = Convert.ToInt32((-dB - Math.Sqrt(dDelta)) / (2.0 * dA));
+                var rRaiz2 = new Label { Text = $"Raiz 2: {iRaiz2}", FontSize = (double)App.Current.Resources["LargeSize"] };
+                container.Add(rRaiz2);
 
-                Resp = new Label { Text = $"Raiz 1: {iRaiz1}", FontSize = (double)App.Current.Resources["LargeSize"] };
-
-                Resposta.Add(Resp);
-
-                int iRaiz2 = Convert.ToInt32((-dB - Math.Sqrt(dDelta)) / (2 * dA));
-
-                Resp = new Label { Text = $"Raiz 2: {iRaiz2}", FontSize = (double)App.Current.Resources["LargeSize"] };
-
-                Resposta.Add(Resp);
+                Resposta.Add(container);
             }
             else
             {
